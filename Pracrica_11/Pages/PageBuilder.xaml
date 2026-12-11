@@ -1,0 +1,53 @@
+﻿<Page x:Class="Pracrica_11.Pages.PageBuilder"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Pracrica_11.Pages"
+      mc:Ignorable="d" 
+      Background="Cornsilk"
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="PageBuilder">
+
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="300"/>
+        </Grid.ColumnDefinitions>
+
+        <ListBox x:Name="SelectedList" Grid.Column="0" Margin="0,0,20,0">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Gray" BorderThickness="1" Margin="2" Padding="5">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding name}" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding price, StringFormat={}{0:C}, ConverterCulture=ru-RU}" Grid.Column="1" Foreground="Green"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Grid.Column="1">
+            <TextBlock Text="Итоговая цена:" FontSize="18"/>
+            <TextBlock x:Name="TbTotalPrice" FontSize="24" FontWeight="Bold" Foreground="Green" Margin="0,0,0,20"/>
+
+            <TextBlock Text="Проверка совместимости:" FontWeight="Bold" Margin="0,10"/>
+            <TextBlock x:Name="TbErrors" Foreground="Red" TextWrapping="Wrap" Margin="0,0,0,20"/>
+
+            <TextBlock Text="Название сборки:"/>
+            <TextBox x:Name="TbAssemblyName" Margin="0,5,0,10" Padding="5"/>
+
+            <TextBlock Text="Ваше имя:"/>
+            <TextBox x:Name="TbAuthor" Margin="0,5,0,10" Padding="5"/>
+
+            <Button x:Name="SaveAssembly" Content="Сохранить сборку" Click="SaveAssembly_OnClick" Padding="10" Background="LightGreen" FontSize="16"/>
+            <Button x:Name="ClearAssembly" Content="Очистить сборку" Click="ClearAssembly_OnClick" Margin="0,10,0,0" Padding="10" Background="LightCoral"/>
+        </StackPanel>
+    </Grid>
+
+</Page>
